@@ -9,7 +9,7 @@ export default defineConfig({
   id,
   name: "Tor",
   description: "Allow connecting to the Tor network",
-  version: "0.1.3",
+  version: "0.2.0",
   author: {
     name: "Caido Labs Inc.",
     email: "dev@caido.io",
