@@ -7,7 +7,7 @@ import { ref } from "vue";
 import { useSettingsStore } from "@/stores";
 import type { TorSettings } from "@/types";
 
-const props = defineProps<{
+const { settings } = defineProps<{
   settings: TorSettings;
 }>();
 
@@ -19,53 +19,41 @@ const newExcludeHost = ref("");
 async function addIncludeHost() {
   const host = newIncludeHost.value.trim();
   if (host === "") return;
-  if (props.settings.includeHosts.includes(host)) return;
+  if (settings.includeHosts.includes(host)) return;
 
-  const newHosts = [...props.settings.includeHosts, host];
-  await settingsStore.updateUpstreamScope(
-    newHosts,
-    props.settings.excludeHosts,
-  );
+  const newHosts = [...settings.includeHosts, host];
+  await settingsStore.updateUpstreamScope(newHosts, settings.excludeHosts);
   newIncludeHost.value = "";
 }
 
 async function removeIncludeHost(host: string) {
   if (host === "check.torproject.org") return;
-  const newHosts = props.settings.includeHosts.filter((h) => h !== host);
-  await settingsStore.updateUpstreamScope(
-    newHosts,
-    props.settings.excludeHosts,
-  );
+  const newHosts = settings.includeHosts.filter((h) => h !== host);
+  await settingsStore.updateUpstreamScope(newHosts, settings.excludeHosts);
 }
 
 async function addExcludeHost() {
   const host = newExcludeHost.value.trim();
   if (host === "") return;
-  if (props.settings.excludeHosts.includes(host)) return;
+  if (settings.excludeHosts.includes(host)) return;
 
-  const newHosts = [...props.settings.excludeHosts, host];
-  await settingsStore.updateUpstreamScope(
-    props.settings.includeHosts,
-    newHosts,
-  );
+  const newHosts = [...settings.excludeHosts, host];
+  await settingsStore.updateUpstreamScope(settings.includeHosts, newHosts);
   newExcludeHost.value = "";
 }
 
 async function removeExcludeHost(host: string) {
-  const newHosts = props.settings.excludeHosts.filter((h) => h !== host);
-  await settingsStore.updateUpstreamScope(
-    props.settings.includeHosts,
-    newHosts,
-  );
+  const newHosts = settings.excludeHosts.filter((h) => h !== host);
+  await settingsStore.updateUpstreamScope(settings.includeHosts, newHosts);
 }
 </script>
 
 <template>
   <div class="flex flex-col gap-4">
-    <div class="text-lg font-semibold">Upstream Proxy</div>
+    <div class="text-heading font-bold">Upstream Proxy</div>
 
     <div class="flex flex-col gap-2">
-      <div class="text-surface-400">
+      <div class="text-fg-muted">
         Include hosts (traffic routed through Tor):
       </div>
       <div class="flex flex-wrap gap-1">
@@ -86,14 +74,14 @@ async function removeExcludeHost(host: string) {
         />
         <Button
           icon="fas fa-plus"
-          severity="secondary"
+          severity="contrast"
           @click="addIncludeHost"
         />
       </div>
     </div>
 
     <div class="flex flex-col gap-2">
-      <div class="text-surface-400">
+      <div class="text-fg-muted">
         Exclude hosts (traffic NOT routed through Tor):
       </div>
       <div class="flex flex-wrap gap-1">
@@ -106,7 +94,7 @@ async function removeExcludeHost(host: string) {
         />
         <span
           v-if="settings.excludeHosts.length === 0"
-          class="text-sm text-surface-500"
+          class="text-caption text-fg-subtle"
         >
           No excluded hosts
         </span>
@@ -120,7 +108,7 @@ async function removeExcludeHost(host: string) {
         />
         <Button
           icon="fas fa-plus"
-          severity="secondary"
+          severity="contrast"
           @click="addExcludeHost"
         />
       </div>

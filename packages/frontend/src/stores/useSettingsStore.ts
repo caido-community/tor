@@ -23,7 +23,7 @@ export const useSettingsStore = defineStore("settings", () => {
   const isUpdating = ref(false);
   const isSaving = ref(false);
 
-  let saveTimeout: ReturnType<typeof setTimeout> | undefined;
+  let saveTimeout: number | undefined;
 
   function initialize(frontendSdk: FrontendSDK) {
     sdk.value = frontendSdk;
@@ -55,7 +55,7 @@ export const useSettingsStore = defineStore("settings", () => {
     if (saveTimeout !== undefined) {
       clearTimeout(saveTimeout);
     }
-    saveTimeout = setTimeout(() => {
+    saveTimeout = window.setTimeout(() => {
       save();
     }, 500);
   }

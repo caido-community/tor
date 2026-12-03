@@ -9,24 +9,24 @@ const settings = defineModel<TorSettings>("settings", { required: true });
 
 <template>
   <div class="flex flex-col gap-3">
-    <div class="text-lg font-semibold">Configuration</div>
+    <div class="text-heading font-bold">Configuration</div>
 
     <div class="flex items-center justify-between">
-      <label for="auto-start" class="text-surface-300">
+      <label for="auto-start" class="text-fg-default">
         Auto-start on launch
       </label>
       <ToggleSwitch id="auto-start" v-model="settings.autoStart" />
     </div>
 
     <div class="flex items-center justify-between">
-      <label for="auto-update" class="text-surface-300">
+      <label for="auto-update" class="text-fg-default">
         Check for updates automatically
       </label>
       <ToggleSwitch id="auto-update" v-model="settings.autoCheckUpdates" />
     </div>
 
     <div class="flex items-center justify-between">
-      <label for="port" class="text-surface-300">SOCKS Port</label>
+      <label for="port" class="text-fg-default">SOCKS Port</label>
       <InputNumber
         id="port"
         v-model="settings.port"

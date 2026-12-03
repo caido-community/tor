@@ -17,23 +17,26 @@ async function handleTest() {
 
 <template>
   <div class="flex flex-col gap-3 pb-4">
-    <div class="text-lg font-semibold">Connection Test</div>
+    <div class="text-heading font-bold">Connection Test</div>
 
-    <div class="text-sm text-surface-400">
+    <div class="text-caption text-fg-muted">
       Test your connection to check.torproject.org to verify Tor is working.
     </div>
 
-    <div v-if="testResult !== undefined" class="flex flex-col gap-1 text-sm">
+    <div
+      v-if="testResult !== undefined"
+      class="flex flex-col gap-1 text-caption"
+    >
       <div class="flex items-center gap-2">
         <i
           :class="[
             'fas',
             testResult.isTor
-              ? 'fa-check-circle text-green-500'
-              : 'fa-times-circle text-red-500',
+              ? 'fa-check-circle text-fg-success'
+              : 'fa-times-circle text-fg-danger',
           ]"
         />
-        <span class="text-surface-300">
+        <span class="text-fg-default">
           {{
             testResult.isTor
               ? "Connected through Tor"
@@ -41,7 +44,7 @@ async function handleTest() {
           }}
         </span>
       </div>
-      <div class="text-xs text-surface-400">
+      <div class="text-caption text-fg-muted">
         IP Address: {{ testResult.ip }}
       </div>
     </div>
