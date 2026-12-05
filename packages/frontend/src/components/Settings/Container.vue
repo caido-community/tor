@@ -18,11 +18,11 @@ const { status } = storeToRefs(torStore);
 <template>
   <div class="flex flex-col gap-12">
     <div class="flex flex-col gap-2">
-      <div class="text-lg font-semibold text-surface-100">Tor</div>
-      <div class="text-surface-500">Configure Tor behavior and settings</div>
+      <div class="text-heading font-bold text-fg-strong">Tor</div>
+      <div class="text-fg-subtle">Configure Tor behavior and settings</div>
     </div>
 
-    <div v-if="isLoading" class="text-surface-400">Loading settings...</div>
+    <div v-if="isLoading" class="text-fg-muted">Loading settings...</div>
 
     <template v-else>
       <InstallSection :settings="settings" :tor-status="status" />

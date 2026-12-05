@@ -6,19 +6,19 @@ import { computed } from "vue";
 import { useTorStore } from "@/stores";
 import type { TorStatus } from "@/types";
 
-const props = defineProps<{
+const { torStatus } = defineProps<{
   torStatus: TorStatus;
 }>();
 
 const torStore = useTorStore();
 const { isLoading } = storeToRefs(torStore);
 
-const isRunning = computed(() => props.torStatus.state === "running");
-const isStarting = computed(() => props.torStatus.state === "starting");
-const isStopping = computed(() => props.torStatus.state === "stopping");
+const isRunning = computed(() => torStatus.state === "running");
+const isStarting = computed(() => torStatus.state === "starting");
+const isStopping = computed(() => torStatus.state === "stopping");
 
 const statusText = computed(() => {
-  switch (props.torStatus.state) {
+  switch (torStatus.state) {
     case "running":
       return "Process is running";
     case "starting":
@@ -26,7 +26,7 @@ const statusText = computed(() => {
     case "stopping":
       return "Stopping...";
     case "error":
-      return `Error: ${props.torStatus.error}`;
+      return `Error: ${torStatus.error}`;
     default:
       return "Process is not running";
   }
@@ -47,13 +47,13 @@ async function handleReload() {
 
 <template>
   <div class="flex flex-col gap-3">
-    <div class="text-lg font-semibold">Process Control</div>
+    <div class="text-heading font-bold">Process Control</div>
 
     <div class="flex items-center gap-2">
-      <i v-if="isRunning" class="fas fa-check-circle text-green-500" />
-      <i v-else-if="isStarting" class="fas fa-clock text-yellow-500" />
-      <i v-else class="fas fa-times-circle text-red-500" />
-      <span class="text-surface-300">{{ statusText }}</span>
+      <i v-if="isRunning" class="fas fa-check-circle text-fg-success" />
+      <i v-else-if="isStarting" class="fas fa-clock text-fg-warn" />
+      <i v-else class="fas fa-times-circle text-fg-danger" />
+      <span class="text-fg-default">{{ statusText }}</span>
     </div>
 
     <div class="flex gap-2">
@@ -77,7 +77,7 @@ async function handleReload() {
       <Button
         label="Reload"
         icon="fas fa-sync"
-        severity="secondary"
+        severity="contrast"
         :disabled="!isRunning || isLoading"
         @click="handleReload"
       />

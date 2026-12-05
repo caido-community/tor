@@ -19,14 +19,14 @@ const popoverRef = ref();
 const statusIcon = computed(() => {
   switch (status.value.state) {
     case "running":
-      return "fas fa-circle text-green-500";
+      return "bg-fill-success";
     case "starting":
     case "stopping":
-      return "fas fa-circle text-yellow-500";
+      return "bg-fill-warn";
     case "error":
-      return "fas fa-circle text-red-500";
+      return "bg-fill-danger";
     default:
-      return "fas fa-circle text-surface-500";
+      return "bg-fill-neutral";
   }
 });
 
@@ -53,15 +53,18 @@ function togglePopover(event: MouseEvent) {
 <template>
   <div class="flex items-center gap-1">
     <button
-      class="flex items-center gap-1 px-2 py-1 rounded hover:bg-surface-700 transition-colors"
+      class="flex items-center gap-1 px-2 py-1 rounded hover:bg-surface-hover transition-colors"
       :title="statusTitle"
       @click="togglePopover"
     >
-      <i :class="statusIcon" class="text-sm" />
-      <span class="text-sm text-surface-300">Tor</span>
+      <span
+        class="inline-block size-2 shrink-0 rounded-full"
+        :class="statusIcon"
+      />
+      <span class="text-caption text-fg-default">Tor</span>
       <i
         v-if="isInstalled && status.updateAvailable"
-        class="fas fa-circle-up text-blue-400 text-sm ml-1"
+        class="fas fa-circle-up text-fg-info text-caption ml-1"
         title="Update available"
       />
     </button>

@@ -7,7 +7,7 @@ import { useSDK } from "@/plugins/sdk";
 import { useSettingsStore } from "@/stores";
 import type { TorSettings, TorStatus } from "@/types";
 
-const props = defineProps<{
+const { settings, torStatus } = defineProps<{
   settings: TorSettings;
   torStatus: TorStatus;
 }>();
@@ -16,7 +16,7 @@ const sdk = useSDK();
 const settingsStore = useSettingsStore();
 const { isDownloading, isUpdating } = storeToRefs(settingsStore);
 
-const isInstalled = computed(() => props.settings.binaryPath !== undefined);
+const isInstalled = computed(() => settings.binaryPath !== undefined);
 const platformName = computed(() => {
   const platform = navigator.platform.toLowerCase();
   if (platform.includes("mac")) return "macOS";
@@ -27,16 +27,16 @@ const platformName = computed(() => {
 
 const canUpdate = computed(() => {
   return (
-    props.torStatus.updateAvailable &&
-    props.torStatus.latestVersion !== undefined &&
-    props.settings.installedVersion !== props.torStatus.latestVersion
+    torStatus.updateAvailable &&
+    torStatus.latestVersion !== undefined &&
+    settings.installedVersion !== torStatus.latestVersion
   );
 });
 
 const relativePath = computed(() => {
-  const binaryPath = props.settings.binaryPath;
+  const binaryPath = settings.binaryPath;
   if (binaryPath === undefined) return undefined;
-  const basePath = props.settings.pluginPath;
+  const basePath = settings.pluginPath;
   if (binaryPath.startsWith(basePath)) {
     return `${binaryPath.slice(basePath.length)}`;
   }
@@ -52,7 +52,7 @@ async function handleUpdate() {
 }
 
 async function handleCopyPath() {
-  const fullPath = props.settings.binaryPath;
+  const fullPath = settings.binaryPath;
   if (fullPath === undefined) return;
   await navigator.clipboard.writeText(fullPath);
   sdk.window.showToast("Path copied to clipboard", { variant: "success" });
@@ -61,14 +61,14 @@ async function handleCopyPath() {
 
 <template>
   <div class="flex flex-col gap-3">
-    <div class="text-lg font-semibold">Installation</div>
+    <div class="text-heading font-bold">Installation</div>
 
     <div v-if="isInstalled" class="flex flex-col gap-2">
       <div class="flex items-center gap-2">
-        <i class="fas fa-check-circle text-green-500" />
-        <span class="text-surface-300">Tor is installed</span>
+        <i class="fas fa-check-circle text-fg-success" />
+        <span class="text-fg-default">Tor is installed</span>
       </div>
-      <div class="text-xs text-surface-400">
+      <div class="text-caption text-fg-muted">
         <div>Version: {{ settings.installedVersion ?? "Unknown" }}</div>
         <div v-if="canUpdate">
           Latest version: {{ torStatus.latestVersion }}
@@ -98,8 +98,8 @@ async function handleCopyPath() {
 
     <div v-else class="flex flex-col gap-3">
       <div class="flex items-center gap-2">
-        <i class="fas fa-times-circle text-red-500" />
-        <span class="text-surface-300">Tor is not installed</span>
+        <i class="fas fa-times-circle text-fg-danger" />
+        <span class="text-fg-default">Tor is not installed</span>
       </div>
       <Button
         :label="`Download Tor for ${platformName}`"
